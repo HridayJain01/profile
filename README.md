@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hriday Jain — Portfolio Universe
 
-## Getting Started
+Not a portfolio website. An interactive digital universe.
 
-First, run the development server:
+Nine handcrafted worlds orbit a living energy core — each one a chapter of the
+journey: home, timeline, projects, skills, education, experience, leadership,
+achievements and a comm station. Visitors fly between worlds instead of
+scrolling through sections.
+
+Built from the design brief in [PROMPT.md](./PROMPT.md).
+
+## Stack
+
+- **Next.js 15 + React + TypeScript**
+- **Three.js + React Three Fiber + Drei** — the universe itself
+- **@react-three/postprocessing** — bloom, vignette
+- **GSAP** — cinematic camera flights
+- **TailwindCSS v4** — HUD & holographic panels
+- Custom GLSL fresnel shaders for atmospheres and the core halo
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How to explore
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Action | Result |
+| --- | --- |
+| `ENTER THE UNIVERSE` | cinematic fly-in from deep space |
+| Click a planet (or the nav) | camera lands, holographic panel opens |
+| Scroll / wheel | travel to the next world |
+| `Esc` or `✕ ORBIT` | return to orbit view |
+| Move the mouse | camera parallax |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Secrets
 
-## Learn More
+- Open the developer console.
+- Try the Konami code (`↑ ↑ ↓ ↓ ← → ← → B A`).
+- Click the core five times.
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All copy, projects, skills, timeline and links live in one file:
+[`src/data/worlds.ts`](src/data/worlds.ts). Update GitHub/live URLs,
+project summaries and identity links there — no scene code changes needed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Scene architecture:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/components/
+├── Experience.tsx        # state machine: boot → intro → explore, HUD + overlays
+├── scene/
+│   ├── Scene.tsx         # stars, nebula, core, constellation links, post FX
+│   ├── Planet.tsx        # 9 procedural planet variants + hover/click
+│   ├── CameraRig.tsx     # GSAP intro + focus flights, mouse parallax
+│   └── materials.ts      # fresnel glow shader
+├── ui/
+│   ├── Boot.tsx          # boot sequence + title
+│   ├── HUD.tsx           # star-map nav, status bar
+│   └── WorldOverlay.tsx  # per-world holographic content panels
+└── hooks/useEasterEggs.ts
+```
